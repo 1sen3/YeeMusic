@@ -27,7 +27,7 @@ export function AlbumItem({
       <div className="size-32 rounded-md overflow-hidden relative border-border border group ">
         <Link to={`/detail/album?id=${album.id}`} className="cursor-default">
           <img
-            src={GetThumbnail(album.picUrl!)}
+            src={GetThumbnail(album.picUrl ?? "")}
             alt={`${album.name} Cover`}
             loading="lazy"
             className="group-hover:brightness-60 transition-all duration-300 object-cover"
@@ -55,10 +55,11 @@ export function AlbumItem({
             {album.artists?.map((ar, index) => (
               <Link
                 to={`/detail/artist?id=${ar.id}`}
-                key={`{ar.id}-${index}`}
+                key={`${ar.id}-${index}`}
                 className="text-foreground/60 hover:text-foreground/80 text-sm"
               >
-                {ar.name} {index !== album.artists!.length - 1 && "?"}
+                {ar.name}
+                {index !== album.artists!.length - 1 && "、"}
               </Link>
             ))}
           </div>

@@ -156,12 +156,40 @@ export async function getUserLikeAlbums(
 	limit: number = 25,
 	offset: number = 0,
 ) {
-	const res = await api.get<LikeAlbumResponse>("/album/sub", {
+	const res = await api.get<LikeAlbumResponse>("/album/sublist", {
 		limit: limit.toString(),
 		offset: offset.toString(),
 	});
 
 	return res;
+}
+
+export async function getAllUserLikeAlbums(
+	pageSize: number = 100,
+	maxPages: number = 20,
+): Promise<Album[]> {
+	const seen = new Set<number>();
+	const albums: Album[] = [];
+
+	for (let page = 0; page < maxPages; page++) {
+		const res = await getUserLikeAlbums(pageSize, page * pageSize);
+		if (res?.code !== 200 || !Array.isArray(res.data) || res.data.length === 0) {
+			break;
+		}
+
+		for (const album of res.data) {
+			if (!seen.has(album.id)) {
+				seen.add(album.id);
+				albums.push(album);
+			}
+		}
+
+		if (!res.hasMore || res.data.length < pageSize) {
+			break;
+		}
+	}
+
+	return albums;
 }
 
 export async function subAlbum(id: number | string, t: number) {

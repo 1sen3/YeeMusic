@@ -4,7 +4,7 @@ import { useUserStore } from "@/lib/store/userStore/userStore";
 import { loginStatus } from "@/lib/services/auth";
 import { useEffect } from "react";
 import {
-	getUserLikeAlbums,
+	getAllUserLikeAlbums,
 	getUserLikeArtists,
 	getUserLikeList,
 	getUserPlaylists,
@@ -108,8 +108,8 @@ export function AuthConfig() {
 			if (!user) return;
 
 			try {
-				const res = await getUserLikeAlbums(1000);
-				setAlbumList(res.data);
+				const albums = await getAllUserLikeAlbums();
+				setAlbumList(albums);
 			} catch (err) {
 				console.error("获取收藏专辑失败:", err);
 			}

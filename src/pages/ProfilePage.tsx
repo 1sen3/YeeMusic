@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { Entrance, entranceEase } from "@/components/entrance";
+import { ProfileAlbumSection } from "@/components/profile/profile-album-section";
 import { ProfileEditButton } from "@/components/profile/profile-edit-button";
 import { ProfilePlaylistSection } from "@/components/profile/profile-playlist-section";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -41,6 +42,7 @@ export default function ProfilePage() {
 	const reduceMotion = useReducedMotion();
 	const user = useUserStore((s) => s.user);
 	const setUser = useUserStore((s) => s.setUser);
+	const albumList = useUserStore((s) => s.albumList);
 
 	const uidParam = searchParams.get("uid");
 	const uid = uidParam ? Number(uidParam) : user?.userId;
@@ -279,6 +281,12 @@ export default function ProfilePage() {
 						</Entrance>
 					)}
 				</>
+			)}
+
+			{isMe && albumList.length > 0 && (
+				<Entrance delay={0.12}>
+					<ProfileAlbumSection title="收藏的专辑" albums={albumList} />
+				</Entrance>
 			)}
 		</div>
 	);

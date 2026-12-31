@@ -100,8 +100,9 @@ export const useUserStore = create<UserState>()(
 				albumList: [],
 				albumListSet: new Set<number>(),
 				setAlbumList: (albumList: Album[]) => {
-					const albumListSet = new Set(albumList.map((album) => album.id));
-					set({ albumList, albumListSet });
+					const safeList = Array.isArray(albumList) ? albumList : [];
+					const albumListSet = new Set(safeList.map((album) => album.id));
+					set({ albumList: safeList, albumListSet });
 				},
 
 				toggleLikeMusic: (id: number, isLike: boolean) => {
@@ -152,7 +153,10 @@ export const useUserStore = create<UserState>()(
 					const { albumList } = get();
 
 					if (isLike) {
-						const newList = [...albumList, album];
+						const newList = [
+							album,
+							...albumList.filter((item) => item.id !== album.id),
+						];
 						set({
 							albumList: newList,
 							albumListSet: new Set(newList.map((album) => album.id)),

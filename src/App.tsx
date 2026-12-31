@@ -54,6 +54,10 @@ const router = createBrowserRouter([
 						lazy: page(() => import("./pages/library/CloudPage")),
 					},
 					{
+						path: "library/albums",
+						lazy: page(() => import("./pages/library/AlbumsPage")),
+					},
+					{
 						path: "library/download",
 						lazy: page(() => import("./pages/library/DownloadPage")),
 					},

@@ -15,6 +15,8 @@ import {
 	Heart20Regular,
 	Home20Filled,
 	Home20Regular,
+	Library20Filled,
+	Library20Regular,
 	List24Regular,
 	Settings20Regular,
 } from "@fluentui/react-icons";
@@ -116,6 +118,8 @@ export function AppSidebar() {
 
 	const favoriteActive =
 		(favPlaylist && isPlaylistActive(favPlaylist)) || false;
+	const albumsActive =
+		pathName === "/library/albums" || pathName.startsWith("/library/albums/");
 	const activeKey = useMemo(() => {
 		const mainItem = mainItems.find(isItemActive);
 		if (mainItem) return mainItem.url;
@@ -124,10 +128,11 @@ export function AppSidebar() {
 		if (libraryItem) return libraryItem.url;
 
 		if (favoriteActive) return "favorite";
+		if (albumsActive) return "albums";
 		if (pathName === "/setting") return "setting";
 
 		return null;
-	}, [favoriteActive, pathName]);
+	}, [albumsActive, favoriteActive, pathName]);
 
 	const setItemRef = useCallback(
 		(key: string) => (node: HTMLLIElement | null) => {
@@ -296,6 +301,31 @@ export function AppSidebar() {
 												)
 											}
 											label="喜爱歌曲"
+										/>
+									</Link>
+								</SidebarMenuItem>
+
+								<SidebarMenuItem ref={setItemRef("albums")}>
+									<Link
+										to="/library/albums"
+										draggable={false}
+										onClick={(e) => {
+											if (!isLoggedin) {
+												e.preventDefault();
+												toast.error("请先登录网易云账号");
+											}
+										}}
+									>
+										<SidebarMenuButton
+											isActive={albumsActive}
+											icon={
+												albumsActive ? (
+													<Library20Filled className="size-5 text-primary" />
+												) : (
+													<Library20Regular className="size-5" />
+												)
+											}
+											label="收藏专辑"
 										/>
 									</Link>
 								</SidebarMenuItem>
